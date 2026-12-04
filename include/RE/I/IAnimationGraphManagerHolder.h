@@ -41,6 +41,22 @@ namespace RE
 		virtual void          PostUpdateAnimationGraphManager([[maybe_unused]] const BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) const { return; }  // 16
 		virtual void          PreLoadAnimationGraphManager([[maybe_unused]] const BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) { return; }           // 17
 		virtual void          PostLoadAnimationGraphManager([[maybe_unused]] const BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) { return; }          // 18
+
+		// Both setters update the holder's graphs. Passing true also visits its dependent managers.
+		// A missing variable can still return true. Use the matching getter to verify its value.
+		bool SetGraphVariableFloat(const BSFixedString& a_variable, float a_value, bool a_includeDependentManagers = false)
+		{
+			using func_t = decltype(&IAnimationGraphManagerHolder::SetGraphVariableFloat);
+			static REL::Relocation<func_t> func{ ID::IAnimationGraphManagerHolder::SetGraphVariableFloat };
+			return func(this, a_variable, a_value, a_includeDependentManagers);
+		}
+
+		bool SetGraphVariableInt(const BSFixedString& a_variable, std::int32_t a_value, bool a_includeDependentManagers = false)
+		{
+			using func_t = decltype(&IAnimationGraphManagerHolder::SetGraphVariableInt);
+			static REL::Relocation<func_t> func{ ID::IAnimationGraphManagerHolder::SetGraphVariableInt };
+			return func(this, a_variable, a_value, a_includeDependentManagers);
+		}
 	};
 	static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8);
 }
