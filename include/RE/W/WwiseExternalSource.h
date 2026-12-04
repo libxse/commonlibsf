@@ -138,5 +138,20 @@ namespace RE::BGSAudio
 			static REL::Relocation<func_t> func{ ID::AkSoundEngine::SetPosition };
 			return func(a_gameObject, a_position);
 		}
+
+		// Register the emitter ID before using it with SetPosition or PostEvent.
+		static AKRESULT RegisterGameObj(AkGameObjectID a_gameObject)
+		{
+			using func_t = decltype(&AkSoundEngine::RegisterGameObj);
+			static REL::Relocation<func_t> func{ ID::AkSoundEngine::RegisterGameObj };
+			return func(a_gameObject);
+		}
+
+		static AKRESULT UnregisterGameObj(AkGameObjectID a_gameObject)
+		{
+			using func_t = decltype(&AkSoundEngine::UnregisterGameObj);
+			static REL::Relocation<func_t> func{ ID::AkSoundEngine::UnregisterGameObj };
+			return func(a_gameObject);
+		}
 	};
 }
