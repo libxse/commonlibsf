@@ -107,7 +107,7 @@ namespace RE
 		std::uint32_t                       unk388;             // 388
 		std::uint32_t                       updateCount;        // 38C
 		std::byte                           unk390[0x2F];       // 390
-		bool                                notifySinksOnHandledEvent;  // 3BF - per-graph gate for NotifyAnimationGraphImpl
+		bool                                notifySinksOnHandledEvent;  // 3BF
 	};
 	static_assert(offsetof(AnimationManager, animationPath) == 0x2C0);
 	static_assert(offsetof(AnimationManager, rootNode) == 0x330);

@@ -16,7 +16,6 @@ namespace RE
 		virtual ~IAnimationGraphManagerHolder();  // 00
 
 		// add
-		// Allows a handled event to be reported to the graph's BSAnimationGraphEvent sinks.
 		virtual bool          NotifyAnimationGraphImpl(const BSFixedString& a_eventName, bool a_notifyGraphEventSinks = true);                                    // 01
 		virtual void          Unk_02();                                                                                                                           // 02
 		virtual bool          GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr);                                             // 03
@@ -42,8 +41,6 @@ namespace RE
 		virtual void          PreLoadAnimationGraphManager([[maybe_unused]] const BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) { return; }           // 17
 		virtual void          PostLoadAnimationGraphManager([[maybe_unused]] const BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) { return; }          // 18
 
-		// Both setters update the holder's graphs. Passing true also visits its dependent managers.
-		// A missing variable can still return true. Use the matching getter to verify its value.
 		bool SetGraphVariableFloat(const BSFixedString& a_variable, float a_value, bool a_includeDependentManagers = false)
 		{
 			using func_t = decltype(&IAnimationGraphManagerHolder::SetGraphVariableFloat);
