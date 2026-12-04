@@ -16,7 +16,8 @@ namespace RE
 		virtual ~IAnimationGraphManagerHolder();  // 00
 
 		// add
-		virtual bool          NotifyAnimationGraphImpl(const BSFixedString& a_eventName);                                                                         // 01
+		// The REFR implementation forwards the flag in R8B to the graph manager's dispatcher.
+		virtual bool          NotifyAnimationGraphImpl(const BSFixedString& a_eventName, bool a_flag = true);                                                     // 01
 		virtual void          Unk_02();                                                                                                                           // 02
 		virtual bool          GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr);                                             // 03
 		virtual void          Unk_04();                                                                                                                           // 04
