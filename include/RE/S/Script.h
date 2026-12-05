@@ -185,8 +185,8 @@ namespace RE
 
 		enum
 		{
-			kNumConsoleCommands = 0x0244,
-			kNumScriptCommands = 0x03C1,
+			kNumConsoleCommands = 0x0249,
+			kNumScriptCommands = 0x03CA,
 
 			kConsoleOpBase = 0x0100,
 			kScriptOpBase = 0x1000,
