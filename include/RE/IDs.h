@@ -1118,6 +1118,12 @@ namespace RE::ID
 		inline constexpr REL::ID GetEventSource{ 0 };  // 133042
 	}
 
+	namespace IAnimationGraphManagerHolder
+	{
+		inline constexpr REL::ID SetGraphVariableFloat{ 73225 };
+		inline constexpr REL::ID SetGraphVariableInt{ 73224 };
+	}
+
 	namespace IDEvent
 	{
 		inline constexpr REL::ID QUserEvent{ 124035 };

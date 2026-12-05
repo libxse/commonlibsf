@@ -106,10 +106,12 @@ namespace RE
 		float                               lastUpdateDelta;    // 384
 		std::uint32_t                       unk388;             // 388
 		std::uint32_t                       updateCount;        // 38C
-		std::byte                           unk390[0x30];       // 390
+		std::byte                           unk390[0x2F];       // 390
+		bool                                notifySinksOnHandledEvent;  // 3BF
 	};
 	static_assert(offsetof(AnimationManager, animationPath) == 0x2C0);
 	static_assert(offsetof(AnimationManager, rootNode) == 0x330);
+	static_assert(offsetof(AnimationManager, notifySinksOnHandledEvent) == 0x3BF);
 	static_assert(sizeof(AnimationManager) == 0x3C0);
 
 	class BSAnimationGraphManager :

@@ -16,7 +16,7 @@ namespace RE
 		virtual ~IAnimationGraphManagerHolder();  // 00
 
 		// add
-		virtual bool          NotifyAnimationGraphImpl(const BSFixedString& a_eventName);                                                                         // 01
+		virtual bool          NotifyAnimationGraphImpl(const BSFixedString& a_eventName, bool a_notifyGraphEventSinks = true);                                    // 01
 		virtual void          Unk_02();                                                                                                                           // 02
 		virtual bool          GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr);                                             // 03
 		virtual void          Unk_04();                                                                                                                           // 04
@@ -40,6 +40,20 @@ namespace RE
 		virtual void          PostUpdateAnimationGraphManager([[maybe_unused]] const BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) const { return; }  // 16
 		virtual void          PreLoadAnimationGraphManager([[maybe_unused]] const BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) { return; }           // 17
 		virtual void          PostLoadAnimationGraphManager([[maybe_unused]] const BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) { return; }          // 18
+
+		bool SetGraphVariableFloat(const BSFixedString& a_variable, float a_value, bool a_includeDependentManagers = false)
+		{
+			using func_t = decltype(&IAnimationGraphManagerHolder::SetGraphVariableFloat);
+			static REL::Relocation<func_t> func{ ID::IAnimationGraphManagerHolder::SetGraphVariableFloat };
+			return func(this, a_variable, a_value, a_includeDependentManagers);
+		}
+
+		bool SetGraphVariableInt(const BSFixedString& a_variable, std::int32_t a_value, bool a_includeDependentManagers = false)
+		{
+			using func_t = decltype(&IAnimationGraphManagerHolder::SetGraphVariableInt);
+			static REL::Relocation<func_t> func{ ID::IAnimationGraphManagerHolder::SetGraphVariableInt };
+			return func(this, a_variable, a_value, a_includeDependentManagers);
+		}
 	};
 	static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8);
 }
