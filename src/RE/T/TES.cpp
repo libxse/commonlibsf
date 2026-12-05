@@ -12,6 +12,10 @@ namespace RE
 			return;
 		}
 
+		const float minX = a_origin.x - a_radius;
+		const float maxX = a_origin.x + a_radius;
+		const float minY = a_origin.y - a_radius;
+		const float maxY = a_origin.y + a_radius;
 		{
 			const BSAutoReadLock lock(gridLock);
 			for (std::uint32_t i = 0; gridCells && i < gridCellCount; ++i) {
@@ -22,6 +26,14 @@ namespace RE
 
 				const auto state = (entry->state >> 28) & 7;
 				if ((state != 3 && state != 4) || !entry->cell || !entry->cell->IsAttached()) {
+					continue;
+				}
+
+				constexpr float cellSize = 100.0F;
+				const auto*     exterior = entry->cell->IsExterior() ? entry->cell->cellData.exterior : nullptr;
+				const auto      cellMin = exterior ? exterior->worldOrigin : NiPoint2{};
+				if (!(cellMin.x < maxX && cellMin.x + cellSize > minX &&
+						cellMin.y < maxY && cellMin.y + cellSize > minY)) {
 					continue;
 				}
 
