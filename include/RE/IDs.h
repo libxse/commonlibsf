@@ -2390,6 +2390,7 @@ namespace RE::ID
 
 	namespace TES
 	{
+		inline constexpr REL::ID ForEachReferenceInRange{ 46199 };
 		inline constexpr REL::ID GetDeadCount{ 0 };    // 84704
 		inline constexpr REL::ID Singleton{ 883589 };  // 881024
 	}
@@ -2626,7 +2627,6 @@ namespace RE::ID
 	namespace TESWorldSpace
 	{
 		inline constexpr REL::ID GetLocationFromCoordinates{ 0 };  // 107914
-		inline constexpr REL::ID GetPersistentCell{ 64473 };
 	}
 
 	namespace UI

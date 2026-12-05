@@ -1,57 +1,60 @@
 #include "RE/T/TES.h"
 
-#include "RE/T/TESObjectCELL.h"
-#include "RE/T/TESWorldSpace.h"
+#include <exception>
 
 namespace RE
 {
-	void TES::ForEachReferenceInRange(const NiPoint3A& a_origin, float a_radius, std::function<BSContainer::ForEachResult(const NiPointer<TESObjectREFR>&)> a_callback) const
+	namespace
 	{
-		if (interiorCell) {
-			interiorCell->ForEachReferenceInRange(a_origin, a_radius, std::move(a_callback));
-			return;
-		}
+		using ReferenceCallback = std::function<BSContainer::ForEachResult(const NiPointer<TESObjectREFR>&)>;
 
-		const float minX = a_origin.x - a_radius;
-		const float maxX = a_origin.x + a_radius;
-		const float minY = a_origin.y - a_radius;
-		const float maxY = a_origin.y + a_radius;
+		struct RadiusVisitor
 		{
-			const BSAutoReadLock lock(gridLock);
-			for (std::uint32_t i = 0; gridCells && i < gridCellCount; ++i) {
-				const auto* entry = gridCells[i];
-				if (!entry) {
-					continue;
-				}
+			RadiusVisitor(const NiPoint3A& a_origin, float a_radius, const ReferenceCallback& a_callback) :
+				origin(std::addressof(a_origin)),
+				radius(a_radius),
+				radiusSquared(a_radius * a_radius),
+				callback(a_callback)
+			{}
 
-				const auto state = (entry->state >> 28) & 7;
-				if ((state != 3 && state != 4) || !entry->cell || !entry->cell->IsAttached()) {
-					continue;
-				}
+			virtual ~RadiusVisitor() = default;
 
-				constexpr float cellSize = 100.0F;
-				const auto*     exterior = entry->cell->IsExterior() ? entry->cell->cellData.exterior : nullptr;
-				const auto      cellMin = exterior ? exterior->worldOrigin : NiPoint2{};
-				if (!(cellMin.x < maxX && cellMin.x + cellSize > minX &&
-						cellMin.y < maxY && cellMin.y + cellSize > minY)) {
-					continue;
-				}
-
-				auto result = BSContainer::ForEachResult::kContinue;
-				entry->cell->ForEachReferenceInRange(a_origin, a_radius, [&](const auto& a_ref) {
-					result = a_callback(a_ref);
-					return result;
-				});
-				if (result == BSContainer::ForEachResult::kStop) {
-					return;
+			virtual BSContainer::ForEachResult Visit(const NiPointer<TESObjectREFR>& a_ref) noexcept
+			{
+				try {
+					return callback(a_ref);
+				} catch (...) {
+					error = std::current_exception();
+					return BSContainer::ForEachResult::kStop;
 				}
 			}
-		}
 
-		if (worldSpace) {
-			if (auto* cell = worldSpace->GetPersistentCell(true)) {
-				cell->ForEachReferenceInRange(a_origin, a_radius, std::move(a_callback));
-			}
+			const NiPoint3A*         origin;
+			float                    radius;
+			float                    radiusSquared;
+			bool                     pointDistance{ true };
+			bool                     xyOnly{ false };
+			const ReferenceCallback& callback;
+			std::exception_ptr       error;
+		};
+		static_assert(offsetof(RadiusVisitor, origin) == 0x08);
+		static_assert(offsetof(RadiusVisitor, radius) == 0x10);
+		static_assert(offsetof(RadiusVisitor, radiusSquared) == 0x14);
+		static_assert(offsetof(RadiusVisitor, pointDistance) == 0x18);
+		static_assert(offsetof(RadiusVisitor, xyOnly) == 0x19);
+	}
+
+	void TES::ForEachReferenceInRange(const NiPoint3A& a_origin, float a_radius, ReferenceCallback a_callback) const
+	{
+		RadiusVisitor visitor(a_origin, a_radius, a_callback);
+		auto*         visitorPtr = std::addressof(visitor);
+
+		using func_t = BSContainer::ForEachResult (*)(const TES*, RadiusVisitor* const*, const NiPoint3A*, float);
+		static REL::Relocation<func_t> func{ ID::TES::ForEachReferenceInRange };
+		func(this, std::addressof(visitorPtr), std::addressof(a_origin), a_radius);
+
+		if (visitor.error) {
+			std::rethrow_exception(visitor.error);
 		}
 	}
 }
