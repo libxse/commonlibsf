@@ -36,6 +36,13 @@ jobs:
         with:
           xmake-version: "latest"
 
+      - name: Select Visual Studio's clang-cl
+        if: matrix.toolchain == 'clang-cl'
+        run: |
+          $clang = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -find 'VC\Tools\Llvm\x64\bin\clang-cl.exe'
+          & $clang --version
+          Split-Path $clang >> $env:GITHUB_PATH
+
       - name: config
         run: xmake config -y --mode=${{ matrix.mode }} --toolchain=${{ matrix.toolchain }}
 
