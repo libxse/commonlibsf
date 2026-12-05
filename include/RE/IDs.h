@@ -2627,6 +2627,7 @@ namespace RE::ID
 	namespace TESWorldSpace
 	{
 		inline constexpr REL::ID GetLocationFromCoordinates{ 0 };  // 107914
+		inline constexpr REL::ID GetPersistentCell{ 64473 };
 	}
 
 	namespace UI
