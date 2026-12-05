@@ -139,7 +139,6 @@ namespace RE::BGSAudio
 			return func(a_gameObject, a_position);
 		}
 
-		// Register the emitter ID before using it with SetPosition or PostEvent.
 		static AKRESULT RegisterGameObj(AkGameObjectID a_gameObject)
 		{
 			using func_t = decltype(&AkSoundEngine::RegisterGameObj);
