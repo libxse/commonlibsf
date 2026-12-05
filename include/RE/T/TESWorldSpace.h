@@ -41,6 +41,13 @@ namespace RE
 			return func(this, a_coordinates);
 		}
 
+		[[nodiscard]] TESObjectCELL* GetPersistentCell(bool a_createIfMissing)
+		{
+			using func_t = decltype(&TESWorldSpace::GetPersistentCell);
+			static REL::Relocation<func_t> func{ ID::TESWorldSpace::GetPersistentCell };
+			return func(this, a_createIfMissing);
+		}
+
 		// members
 		BGSEditorID                                           formEditorID;        // 078
 		std::uint64_t                                         unk088;              // 088

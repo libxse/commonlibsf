@@ -19,23 +19,24 @@ namespace RE
 	struct EXTERIOR_DATA
 	{
 		// members
-		std::int32_t  cellX;  // 00
-		std::int32_t  cellY;  // 04
-		std::uint32_t unk08;  // 08
-		std::uint32_t unk0C;  // 0C
-		std::uint64_t unk10;  // 10
-		std::uint64_t unk18;  // 18
-		std::uint64_t unk20;  // 20
-		std::uint32_t unk28;  // 28
-		std::uint32_t unk2C;  // 2C
-		std::uint32_t unk30;  // 30
-		std::uint8_t  unk34;  // 34
+		std::int32_t  cellX;        // 00
+		std::int32_t  cellY;        // 04
+		std::uint32_t unk08;        // 08
+		std::uint32_t unk0C;        // 0C
+		std::uint64_t unk10;        // 10
+		std::uint64_t unk18;        // 18
+		std::uint32_t unk20;        // 20
+		NiPoint2      worldOrigin;  // 24
+		std::uint32_t unk2C;        // 2C
+		std::uint32_t unk30;        // 30
+		std::uint8_t  unk34;        // 34
 	};
+	static_assert(offsetof(EXTERIOR_DATA, worldOrigin) == 0x24);
 	static_assert(sizeof(EXTERIOR_DATA) == 0x38);
 
 	class TESObjectCELL :
 		public TESHandleForm,  // 00
-		public TESFullName     // 30
+		public TESFullName     // 38
 	{
 	public:
 		SF_RTTI_VTABLE(TESObjectCELL);
@@ -114,20 +115,18 @@ namespace RE
 		}
 
 		// members
-		REX::TEnumSet<Flag, std::uint32_t>   cellFlags;       // 040
-		std::uint16_t                        cellGameFlags;   // 044
-		std::uint8_t                         unk04E;          // 046
-		REX::TEnum<CELL_STATE, std::uint8_t> cellState;       // 047
-		std::uint64_t                        unk050;          // 048
+		REX::TEnumSet<Flag, std::uint32_t>   cellFlags;       // 048
+		std::uint16_t                        cellGameFlags;   // 04C
+		std::uint8_t                         unk04E;          // 04E
+		REX::TEnum<CELL_STATE, std::uint8_t> cellState;       // 04F
 		BSTSmartPointer<ExtraDataList>       extraDataList;   // 050
 		CellData                             cellData;        // 058
 		std::uint32_t                        unk060;          // 060
-		float                                unk064;          // 064
+		std::uint8_t                         unk064;          // 064
+		std::byte                            pad065[3];       // 065
 		float                                unk068;          // 068
 		float                                unk06C;          // 06C
-		std::uint8_t                         unk070;          // 070
-		std::uint8_t                         pad071;          // 071
-		std::uint16_t                        pad072;          // 072
+		float                                unk070;          // 070
 		std::uint32_t                        pad074;          // 074
 		std::uint64_t                        unk078;          // 078
 		BSTArray<NiPointer<TESObjectREFR>>   references;      // 080
@@ -150,13 +149,15 @@ namespace RE
 		std::uint64_t                        unk0F8;          // 0F8
 		std::uint64_t                        unk100;          // 100
 		std::uint64_t                        unk108;          // 108
-		std::uint64_t                        unk110;          // 110
-		TESWorldSpace*                       cellWorldspace;  // 118
-		mutable BSReadWriteLock              lock;            // 120
+		TESWorldSpace*                       cellWorldspace;  // 110
+		mutable BSReadWriteLock              lock;            // 118
+		std::uint64_t                        unk120;          // 120
 		std::uint64_t                        unk128;          // 128
 		std::uint64_t                        unk130;          // 130
 		std::uint32_t                        unk138;          // 138
-		std::uint64_t                        unk140;          // 140
 	};
-	static_assert(sizeof(TESObjectCELL) == 0x150);
+	static_assert(offsetof(TESObjectCELL, cellState) == 0x4F);
+	static_assert(offsetof(TESObjectCELL, references) == 0x80);
+	static_assert(offsetof(TESObjectCELL, lock) == 0x118);
+	static_assert(sizeof(TESObjectCELL) == 0x140);
 }

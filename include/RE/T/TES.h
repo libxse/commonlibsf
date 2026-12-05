@@ -1,6 +1,8 @@
 #pragma once
 
+#include "RE/B/BSContainer.h"
 #include "RE/B/BSTEvent.h"
+#include "RE/N/NiSmartPointer.h"
 
 namespace RE
 {
@@ -9,9 +11,11 @@ namespace RE
 		class StreamOpenedEvent;
 	}
 
+	class NiPoint3A;
 	class Sky;
 	class TESActorBase;
 	class TESObjectCELL;
+	class TESObjectREFR;
 	class TESWorldSpace;
 
 	struct PositionPlayerEvent;
@@ -36,6 +40,8 @@ namespace RE
 			static REL::Relocation<TES**> singleton{ ID::TES::Singleton };
 			return *singleton;
 		}
+
+		void ForEachReferenceInRange(const NiPoint3A& a_origin, float a_radius, std::function<BSContainer::ForEachResult(const NiPointer<TESObjectREFR>&)> a_callback) const;
 
 		std::uint16_t GetDeadCount(TESActorBase* a_actorBase)
 		{
