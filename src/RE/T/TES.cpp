@@ -1,7 +1,5 @@
 #include "RE/T/TES.h"
 
-#include <exception>
-
 namespace RE
 {
 	namespace
@@ -19,14 +17,9 @@ namespace RE
 
 			virtual ~RadiusVisitor() = default;
 
-			virtual BSContainer::ForEachResult Visit(const NiPointer<TESObjectREFR>& a_ref) noexcept
+			virtual BSContainer::ForEachResult Visit(const NiPointer<TESObjectREFR>& a_ref)
 			{
-				try {
-					return callback(a_ref);
-				} catch (...) {
-					error = std::current_exception();
-					return BSContainer::ForEachResult::kStop;
-				}
+				return callback(a_ref);
 			}
 
 			const NiPoint3A*         origin;
@@ -35,7 +28,6 @@ namespace RE
 			bool                     pointDistance{ true };
 			bool                     xyOnly{ false };
 			const ReferenceCallback& callback;
-			std::exception_ptr       error;
 		};
 		static_assert(offsetof(RadiusVisitor, origin) == 0x08);
 		static_assert(offsetof(RadiusVisitor, radius) == 0x10);
@@ -52,9 +44,5 @@ namespace RE
 		using func_t = BSContainer::ForEachResult (*)(const TES*, RadiusVisitor* const*, const NiPoint3A*, float);
 		static REL::Relocation<func_t> func{ ID::TES::ForEachReferenceInRange };
 		func(this, std::addressof(visitorPtr), std::addressof(a_origin), a_radius);
-
-		if (visitor.error) {
-			std::rethrow_exception(visitor.error);
-		}
 	}
 }
