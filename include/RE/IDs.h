@@ -1636,6 +1636,8 @@ namespace RE::ID
 	namespace PlayerCharacter
 	{
 		inline constexpr REL::ID Singleton{ 922868 };
+		inline constexpr REL::ID FlashlightOn{ 897022 };
+		inline constexpr REL::ID ToggleFlashlight{ 102919 };
 	}
 
 	namespace PlayerControls::PlayerIronSightsEndEvent
