@@ -76,6 +76,26 @@ namespace RE
 			return *(REX::ADJUST_POINTER<bool>(this, 0xF24));
 		}
 
+		[[nodiscard]] bool IsFlashlightOn() const
+		{
+			static REL::Relocation<std::uint8_t*> state{ ID::PlayerCharacter::FlashlightOn };
+			return *state != 0;
+		}
+
+		void ToggleFlashlight()
+		{
+			using func_t = decltype(&PlayerCharacter::ToggleFlashlight);
+			static REL::Relocation<func_t> func{ ID::PlayerCharacter::ToggleFlashlight };
+			return func(this);
+		}
+
+		void SetFlashlightOn(bool a_on)
+		{
+			if (IsFlashlightOn() != a_on) {
+				ToggleFlashlight();
+			}
+		}
+
 		// members
 		std::uint64_t  unk0650;          // 0650
 		std::uint64_t  unk0658;          // 0658

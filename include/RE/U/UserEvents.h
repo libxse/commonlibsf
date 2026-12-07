@@ -123,7 +123,7 @@ namespace RE
 		CamSwitch = (1 << 3),
 		VATS = (1 << 4),
 		Favorites = (1 << 5),
-		PipboyLight = (1 << 6),  //Unconfirmed
+		PipboyLight = (1 << 6),
 		ZKey = (1 << 7),
 		Running = (1 << 8),
 		Unk = (1 << 9),  //??
