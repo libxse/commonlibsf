@@ -1484,7 +1484,7 @@ namespace RE::ID
 
 	namespace NiMatrix3
 	{
-		inline constexpr REL::ID ToEulerAnglesXYZ{ 0 };  // 210095
+		inline constexpr REL::ID ToEulerAnglesXYZ{ 147124 };
 	}
 
 	namespace PauseMenu
